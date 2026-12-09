@@ -4,49 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ravi N | A Journey Together</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --bg: #faf7f2;
       --card: #ffffff;
       --primary: #7c2d12;
       --primary-light: #9a3412;
-      --accent: #d97706;
       --text: #1f2937;
       --muted: #6b7280;
       --border: #ede6dc;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
-
-    h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', serif;
-    }
-
-    /* Navigation */
+    h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; }
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(250, 247, 242, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(250, 247, 242, 0.95);
       border-bottom: 1px solid var(--border);
     }
-
     .nav-container {
       max-width: 1100px;
       margin: 0 auto;
@@ -57,173 +39,73 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
+    .brand { display: flex; flex-direction: column; }
     .brand-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--primary);
-      line-height: 1.1;
     }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--primary);
-    }
-
+    .brand-sub { font-size: 0.75rem; color: var(--muted); }
+    nav { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
+    nav a { text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; }
+    nav a:hover { color: var(--primary); }
     .btn-connect {
       background: var(--primary);
       color: #fff !important;
-      padding: 0.55rem 1.2rem;
+      padding: 0.5rem 1.1rem;
       border-radius: 999px;
       font-weight: 600;
-      transition: background 0.2s;
     }
-
-    .btn-connect:hover {
-      background: var(--primary-light);
-    }
-
-    /* Hero Section */
+    .container { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; }
     .hero {
-      max-width: 1100px;
-      margin: 2rem auto;
-      padding: 3.5rem 2rem;
+      margin: 1.5rem 0 2rem;
+      padding: 3rem 2rem;
       background: linear-gradient(135deg, #f5ebe0 0%, #ede0d4 100%);
       border-radius: 24px;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 2.5rem;
+      gap: 2rem;
       align-items: center;
       border: 1px solid var(--border);
     }
-
     .namaste {
       font-size: 0.85rem;
       letter-spacing: 3px;
       color: var(--primary);
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
     }
-
-    .namaste::after {
-      content: "";
-      height: 1px;
-      width: 50px;
-      background: var(--primary);
-    }
-
-    .hero h1 {
-      font-size: 3.6rem;
-      color: #1c1917;
-      line-height: 1.1;
-      margin-bottom: 0.75rem;
-    }
-
-    .hero-meta {
-      font-size: 1rem;
-      color: var(--primary);
-      font-weight: 500;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero-bio {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.4rem;
-      color: #44403c;
-      max-width: 520px;
-    }
-
-    .hero-photo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
+    .hero h1 { font-size: 3.2rem; color: #1c1917; line-height: 1.1; margin-bottom: 0.75rem; }
+    .hero-meta { font-size: 1rem; color: var(--primary); font-weight: 600; margin-bottom: 1rem; }
+    .hero-bio { font-family: Georgia, serif; font-style: italic; font-size: 1.25rem; color: #44403c; }
+    .hero-photo-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
     .profile-pic {
-      width: 260px;
-      height: 310px;
+      width: 240px;
+      height: 290px;
       object-fit: cover;
       border-radius: 20px;
       border: 6px solid #fff;
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
       background: #e7ded3;
     }
-
-    .quote-small {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--primary);
-      margin-top: 1rem;
-    }
-
-    /* Sections */
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      margin-bottom: 2rem;
-    }
-
+    .quote-small { font-family: Georgia, serif; font-style: italic; font-size: 1rem; color: var(--primary); margin-top: 0.85rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 2rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
     }
-
     .section-title {
-      font-size: 2rem;
+      font-size: 1.75rem;
       color: var(--primary);
       margin-bottom: 1.25rem;
       padding-bottom: 0.5rem;
       border-bottom: 2px solid #f5ebe0;
     }
-
-    .detail-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
+    .detail-list { display: flex; flex-direction: column; gap: 0.9rem; }
     .detail-item {
       display: flex;
       justify-content: space-between;
@@ -231,163 +113,47 @@
       padding-bottom: 0.6rem;
       gap: 1rem;
     }
-
-    .detail-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .detail-label {
-      font-weight: 600;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .detail-value {
-      font-weight: 600;
-      color: var(--text);
-      text-align: right;
-    }
-
-    .detail-sub {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 400;
-      color: var(--muted);
-    }
-
-    /* Highlight Boxes */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.5rem;
-    }
-
-    .stat-box {
-      background: #faf7f2;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.25rem;
-      text-align: center;
-    }
-
-    .stat-box strong {
-      display: block;
-      font-size: 1.25rem;
-      color: var(--primary);
-      margin-bottom: 0.25rem;
-    }
-
-    .stat-box span {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Tags */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-top: 1rem;
-    }
-
-    .tag {
-      background: #faf7f2;
-      border: 1px solid var(--border);
-      padding: 0.65rem 1.25rem;
-      border-radius: 999px;
-      font-weight: 500;
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    /* Gallery */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.25rem;
-    }
-
-    .gallery-grid img {
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: #f3efe9;
-    }
-
-    /* Contact Section */
+    .detail-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .detail-label { font-weight: 600; color: var(--muted); font-size: 0.92rem; }
+    .detail-value { font-weight: 600; color: var(--text); text-align: right; }
+    .detail-sub { display: block; font-size: 0.82rem; font-weight: 400; color: var(--muted); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .stat-box { background: #faf7f2; border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem; text-align: center; }
+    .stat-box strong { display: block; font-size: 1.15rem; color: var(--primary); margin-bottom: 0.2rem; }
+    .stat-box span { font-size: 0.88rem; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+    .tag { background: #faf7f2; border: 1px solid var(--border); padding: 0.6rem 1.1rem; border-radius: 999px; font-weight: 500; font-size: 0.92rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+    .gallery-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); background: #f3efe9; }
     .contact-card {
       background: linear-gradient(135deg, #7c2d12 0%, #5c1d09 100%);
       color: #fff;
       text-align: center;
-      padding: 3rem 2rem;
+      padding: 2.75rem 1.5rem;
       border-radius: 24px;
-      margin: 2.5rem 0;
+      margin: 2rem 0;
     }
-
-    .contact-card h2 {
-      font-size: 2.5rem;
-      margin-bottom: 0.75rem;
-      color: #fff;
-    }
-
-    .contact-card p {
-      max-width: 550px;
-      margin: 0 auto 1.75rem;
-      color: #fed7aa;
-    }
-
+    .contact-card h2 { font-size: 2.2rem; margin-bottom: 0.75rem; color: #fff; }
+    .contact-card p { max-width: 520px; margin: 0 auto 1.5rem; color: #fed7aa; }
     .whatsapp-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
+      display: inline-block;
       background: #25d366;
       color: #fff;
       text-decoration: none;
-      padding: 0.9rem 2rem;
+      padding: 0.85rem 1.8rem;
       border-radius: 999px;
-      font-weight: 600;
-      font-size: 1.05rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      transition: transform 0.2s;
+      font-weight: 700;
+      font-size: 1rem;
     }
-
-    .whatsapp-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem 3rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
+    footer { text-align: center; padding: 1.5rem 1rem 3rem; color: var(--muted); font-size: 0.9rem; }
     @media (max-width: 768px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 2.5rem 1.5rem;
-      }
-      .namaste {
-        justify-content: center;
-      }
-      .hero h1 {
-        font-size: 2.8rem;
-      }
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero h1 { font-size: 2.5rem; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
   <header>
     <div class="nav-container">
       <div class="brand">
@@ -406,27 +172,101 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <div class="container">
     <section class="hero" id="home">
       <div>
-        <div class="namaste">NAMASTE</div>
+        <div class="namaste">NAMASTE &mdash;</div>
         <h1>Ravi N</h1>
-        <div class="hero-meta">📍 KR Puram, Bengaluru &nbsp;|&nbsp; ॐ Hindu</div>
-        <p class="hero-bio">
-          "A grounded, family-oriented Software Engineer who values simplicity, nature, and meaningful connections."
-        </p>
+        <div class="hero-meta">KR Puram, Bengaluru &nbsp;|&nbsp; Hindu</div>
+        <p class="hero-bio">"A grounded, family-oriented Software Engineer who values simplicity, nature, and meaningful connections."</p>
       </div>
       <div class="hero-photo-wrap">
-        <img src="profile.jpg" alt="Ravi N" class="profile-pic" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org width=%22400%22 height=%22480%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e7ded3%22/><text x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2220%22 fill=%22%237c2d12%22 text-anchor=%22middle%22 dy=%22.3em%22>Upload profile.jpg</text></svg>';" />
+        <img src="profile.jpg" alt="Ravi N - Upload profile.jpg" class="profile-pic" />
         <p class="quote-small">We are stories in the end, just make it a good one.</p>
       </div>
     </section>
 
-    <!-- Personal & Family Details -->
     <div class="grid-2" id="about">
-      <!-- Personal Details -->
       <div class="card">
         <h2 class="section-title">Personal Details</h2>
         <div class="detail-list">
-          <div class="detail-item">
+          <div class="detail-item"><span class="detail-label">Full Name</span><span class="detail-value">Ravi N</span></div>
+          <div class="detail-item"><span class="detail-label">Date of Birth</span><span class="detail-value">16 December 1997</span></div>
+          <div class="detail-item"><span class="detail-label">Religion</span><span class="detail-value">Hindu</span></div>
+          <div class="detail-item"><span class="detail-label">Education</span><span class="detail-value">Bachelor of Engineering (BE)</span></div>
+          <div class="detail-item"><span class="detail-label">Native / Area</span><span class="detail-value">KR Puram, Bengaluru</span></div>
+          <div class="detail-item"><span class="detail-label">Current Location</span><span class="detail-value">Bengaluru, Karnataka</span></div>
+        </div>
+      </div>
+
+      <div class="card" id="family">
+        <h2 class="section-title">Family Details</h2>
+        <div class="detail-list">
+          <div class="detail-item"><span class="detail-label">Father</span><span class="detail-value">Narayanaswamy</span></div>
+          <div class="detail-item"><span class="detail-label">Mother</span><span class="detail-value">Kasthuri</span></div>
+          <div class="detail-item"><span class="detail-label">Elder Sister 1</span><span class="detail-value">Hemavathy <span class="detail-sub">Married</span></span></div>
+          <div class="detail-item"><span class="detail-label">Elder Sister 2</span><span class="detail-value">Komala <span class="detail-sub">Unmarried</span></span></div>
+          <div class="detail-item"><span class="detail-label">Family Values</span><span class="detail-value">Respect, Simplicity &amp; Togetherness</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="card" id="professional" style="margin-bottom: 2rem;">
+      <h2 class="section-title">Professional Journey</h2>
+      <p style="color: var(--muted);">Working as a Software Engineer in Bengaluru, passionate about technology, continuous learning, and building reliable solutions.</p>
+      <div class="stats-grid">
+        <div class="stat-box"><strong>Software Engineer</strong><span>Current Role</span></div>
+        <div class="stat-box"><strong>4+ Years</strong><span>Industry Experience</span></div>
+        <div class="stat-box"><strong>B.E. Graduate</strong><span>Educational Qualification</span></div>
+        <div class="stat-box"><strong>Bengaluru</strong><span>Work Location</span></div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <div class="card" id="lifestyle">
+        <h2 class="section-title">Lifestyle &amp; Interests</h2>
+        <p style="color: var(--muted);">Things that bring joy and balance outside of work:</p>
+        <div class="tags">
+          <span class="tag">Travel &amp; Exploring</span>
+          <span class="tag">Farming &amp; Nature</span>
+          <span class="tag">Animal Lover</span>
+          <span class="tag">Family Time</span>
+        </div>
+      </div>
+
+      <div class="card" id="preferences">
+        <h2 class="section-title">Partner Preferences</h2>
+        <p style="color: var(--muted); margin-bottom: 1rem;">Looking for a life partner with good understanding, kindness, and mutual respect to build a happy and supportive future together.</p>
+        <div class="tags">
+          <span class="tag">Good Understanding</span>
+          <span class="tag">Kind &amp; Caring</span>
+          <span class="tag">Family Oriented</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="card" id="gallery">
+      <h2 class="section-title">Photo Gallery</h2>
+      <p style="color: var(--muted);">A few glimpses from my journey...</p>
+      <div class="gallery-grid">
+        <img src="photo-1.jpg" alt="Upload photo-1.jpg" />
+        <img src="photo-2.jpg" alt="Upload photo-2.jpg" />
+        <img src="photo-3.jpg" alt="Upload photo-3.jpg" />
+      </div>
+    </section>
+
+    <section class="contact-card" id="contact">
+      <h2>Let's Connect</h2>
+      <p>If you feel our families and values align well, I would be glad to connect and take things forward.</p>
+      <a href="https://wa.me/918553875978?text=Hi%20Ravi,%20I%20saw%20your%20biodata%20profile%20and%20would%20like%20to%20connect." target="_blank" class="whatsapp-btn">
+        Chat on WhatsApp (+91 85538 75978)
+      </a>
+    </section>
+  </div>
+
+  <footer>
+    <p><strong>Ravi N</strong> &bull; A Journey Together</p>
+    <p style="margin-top: 0.4rem;">Made with love for a beautiful journey ahead.</p>
+  </footer>
+</body>
+</html>
