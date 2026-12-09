@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravi N | A Journey Together</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --primary: #7c2d12;
+      --primary-light: #9a3412;
+      --accent: #d97706;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #ede6dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn-connect {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-connect:hover {
+      background: var(--primary-light);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 3.5rem 2rem;
+      background: linear-gradient(135deg, #f5ebe0 0%, #ede0d4 100%);
+      border-radius: 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+
+    .namaste {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .namaste::after {
+      content: "";
+      height: 1px;
+      width: 50px;
+      background: var(--primary);
+    }
+
+    .hero h1 {
+      font-size: 3.6rem;
+      color: #1c1917;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-meta {
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-bio {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: #44403c;
+      max-width: 520px;
+    }
+
+    .hero-photo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .profile-pic {
+      width: 260px;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 6px solid #fff;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      background: #e7e5e4;
+    }
+
+    .quote-small {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-top: 1rem;
+    }
+
+    /* Sections */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #f5ebe0;
+    }
+
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .detail-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.6rem;
+      gap: 1rem;
+    }
+
+    .detail-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-label {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .detail-value {
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .detail-sub {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* Highlight Boxes */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-box {
+      background: #faf7f2;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-box span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: #faf7f2;
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 500;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #f3efe9;
+    }
+
+    /* Contact Section */
+    .contact-card {
+      background: linear-gradient(135deg, #7c2d12 0%, #5c1d09 100%);
+      color: #fff;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-radius: 24px;
+      margin: 2.5rem 0;
+    }
+
+    .contact-card h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+
+    .contact-card p {
+      max-width: 550px;
+      margin: 0 auto 1.75rem;
+      color: #fed7aa;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+      }
+      .namaste {
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-title">Ravi N</span>
+        <span class="brand-sub">A Journey Together</span>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#family">Family</a>
+        <a href="#professional">Professional</a>
+        <a href="#lifestyle">Lifestyle</a>
+        <a href="#preferences">Preferences</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact" class="btn-connect">Let's Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="container">
+    <section class="hero" id="home">
+      <div>
+        <div class="namaste">NAMASTE</div>
+        <h1>Ravi N</h1>
+        <div class="hero-meta">📍 KR Puram, Bengaluru &nbsp;|&nbsp; ॐ Hindu</div>
+        <p class="hero-bio">
+          "A grounded, family-oriented Software Engineer who values simplicity, nature, and meaningful connections."
+        </p>
+      </div>
+      <div class="hero-photo-wrap">
+        <!-- Upload your profile photo named profile.jpg to your GitHub repository -->
+        <img src="profile.jpg" alt="Ravi N" class="profile-pic" onerror="this.src='https://placehold.co'" />
+        <p class="quote-small">We are stories in the end, just make it a good one.</p>
+      </div>
+    </section>
+
+    <!-- Personal & Family Details -->
+    <div class="grid-2" id="about">
+      <!-- Personal Details -->
+      <div class="card">
+        <h2 class="section-title">Personal Details</h2>
+        <div class="detail-list">
+          <div class="detail-item">
+            <span class="detail-label">Full Name</span>
+            <span class="detail-value">Ravi N</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Date of Birth</span>
