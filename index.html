@@ -3,205 +3,390 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f4ed" />
+  <meta name="description" content="Ravi N's matrimonial biodata — a journey together." />
   <title>Ravi N | A Journey Together</title>
+
   <style>
     :root {
-      --bg: #faf7f2;
-      --card: #ffffff;
-      --primary: #7c2d12;
-      --primary-light: #9a3412;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #ede6dc;
+      --page: #f8f4ed;
+      --surface: #fffdf9;
+      --surface-soft: #f3ece1;
+      --primary: #75442f;
+      --primary-dark: #4e2b20;
+      --accent: #b58a5a;
+      --text: #302923;
+      --muted: #81766c;
+      --line: #e9dfd2;
+      --shadow: 0 18px 45px rgba(70, 47, 30, .08);
+      --radius: 22px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 95px; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
+      margin: 0;
       color: var(--text);
-      line-height: 1.6;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(181,138,90,.10), transparent 25rem),
+        var(--page);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
     }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
     h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; }
-    header {
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(250, 247, 242, 0.95);
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      background: rgba(248,244,237,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(233,223,210,.9);
     }
-    .nav-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
+    .nav-wrap {
+      max-width: 1160px;
+      margin: auto;
+      padding: 13px 24px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      justify-content: space-between;
+      gap: 18px;
     }
-    .brand { display: flex; flex-direction: column; }
-    .brand-title {
-      font-family: Georgia, serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--primary);
+    .brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-name { color: var(--primary-dark); font: 700 1.45rem Georgia, serif; letter-spacing: .2px; }
+    .brand-tagline { color: var(--muted); font-size: .72rem; letter-spacing: 1.8px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 19px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: #554a41;
+      font-size: .88rem;
+      font-weight: 600;
+      transition: color .2s ease;
     }
-    .brand-sub { font-size: 0.75rem; color: var(--muted); }
-    nav { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
-    nav a { text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; }
-    nav a:hover { color: var(--primary); }
-    .btn-connect {
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links .nav-cta {
+      color: white;
       background: var(--primary);
-      color: #fff !important;
-      padding: 0.5rem 1.1rem;
+      padding: 9px 17px;
       border-radius: 999px;
+    }
+    .nav-links .nav-cta:hover { color: white; background: var(--primary-dark); }
+
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 34px 0 28px;
+      padding: clamp(28px, 5vw, 58px);
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 40px;
+      align-items: center;
+      border: 1px solid #e8dac8;
+      border-radius: 30px;
+      background: linear-gradient(125deg, #f0e3d2 0%, #fbf6ee 58%, #ead9c4 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      right: -100px;
+      top: -140px;
+      border: 1px solid rgba(117,68,47,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(117,68,47,.035), 0 0 0 48px rgba(117,68,47,.025);
+      pointer-events: none;
+    }
+    .eyebrow {
+      color: var(--primary);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 13px;
+    }
+    .hero h1 {
+      color: #2f241e;
+      font-size: clamp(2.6rem, 6vw, 4.35rem);
+      line-height: 1.05;
+      margin: 0 0 13px;
       font-weight: 600;
     }
-    .container { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; }
-    .hero {
-      margin: 1.5rem 0 2rem;
-      padding: 3rem 2rem;
-      background: linear-gradient(135deg, #f5ebe0 0%, #ede0d4 100%);
-      border-radius: 24px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2rem;
-      align-items: center;
-      border: 1px solid var(--border);
+    .hero h1 span { display: inline-block; color: var(--primary); font-size: .48em; font-weight: 500; }
+    .hero-meta { color: var(--primary); font-size: .96rem; font-weight: 700; margin-bottom: 20px; }
+    .hero-intro { max-width: 570px; color: #5e5045; font: italic 1.23rem/1.65 Georgia, serif; }
+    .hero-note { margin-top: 22px; color: var(--muted); font: italic .98rem Georgia, serif; }
+    .hero-photo-wrap { position: relative; z-index: 1; text-align: center; }
+    .profile-frame {
+      width: min(265px, 100%);
+      height: 330px;
+      margin: auto;
+      padding: 8px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 150px 150px 25px 25px;
+      box-shadow: 0 18px 38px rgba(64,42,27,.15);
     }
-    .namaste {
-      font-size: 0.85rem;
-      letter-spacing: 3px;
-      color: var(--primary);
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-    .hero h1 { font-size: 3.2rem; color: #1c1917; line-height: 1.1; margin-bottom: 0.75rem; }
-    .hero-meta { font-size: 1rem; color: var(--primary); font-weight: 600; margin-bottom: 1rem; }
-    .hero-bio { font-family: Georgia, serif; font-style: italic; font-size: 1.25rem; color: #44403c; }
-    .hero-photo-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
     .profile-pic {
-      width: 240px;
-      height: 290px;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      border-radius: 20px;
-      border: 6px solid #fff;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+      border-radius: 145px 145px 19px 19px;
       background: #e7ded3;
     }
-    .quote-small { font-family: Georgia, serif; font-style: italic; font-size: 1rem; color: var(--primary); margin-top: 0.85rem; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+    .photo-caption { margin-top: 15px; color: var(--primary); font: italic 1rem Georgia, serif; }
+
+    .section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 22px 0; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      min-width: 0;
+      padding: clamp(22px, 3vw, 32px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 26px rgba(70,47,30,.045);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .section-heading { margin: 0 0 22px; }
+    .section-kicker {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
     }
     .section-title {
+      color: var(--primary-dark);
       font-size: 1.75rem;
-      color: var(--primary);
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid #f5ebe0;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
     }
-    .detail-list { display: flex; flex-direction: column; gap: 0.9rem; }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 2px;
+      margin-top: 13px;
+      background: var(--accent);
+    }
+    .detail-list { display: flex; flex-direction: column; gap: 0; }
     .detail-item {
       display: flex;
       justify-content: space-between;
-      border-bottom: 1px dashed var(--border);
-      padding-bottom: 0.6rem;
-      gap: 1rem;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--line);
     }
-    .detail-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .detail-label { font-weight: 600; color: var(--muted); font-size: 0.92rem; }
-    .detail-value { font-weight: 600; color: var(--text); text-align: right; }
-    .detail-sub { display: block; font-size: 0.82rem; font-weight: 400; color: var(--muted); }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-    .stat-box { background: #faf7f2; border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem; text-align: center; }
-    .stat-box strong { display: block; font-size: 1.15rem; color: var(--primary); margin-bottom: 0.2rem; }
-    .stat-box span { font-size: 0.88rem; color: var(--muted); }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-    .tag { background: #faf7f2; border: 1px solid var(--border); padding: 0.6rem 1.1rem; border-radius: 999px; font-weight: 500; font-size: 0.92rem; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
-    .gallery-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); background: #f3efe9; }
-    .contact-card {
-      background: linear-gradient(135deg, #7c2d12 0%, #5c1d09 100%);
-      color: #fff;
+    .detail-item:first-child { padding-top: 0; }
+    .detail-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .detail-label { color: var(--muted); font-size: .9rem; font-weight: 600; }
+    .detail-value { max-width: 62%; color: var(--text); font-size: .92rem; font-weight: 700; text-align: right; }
+    .detail-sub { display: block; color: var(--muted); font-size: .78rem; font-weight: 400; }
+
+    .wide-card { margin: 22px 0; }
+    .section-description { color: var(--muted); margin: -5px 0 20px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .stat-box {
+      padding: 19px 13px;
       text-align: center;
-      padding: 2.75rem 1.5rem;
-      border-radius: 24px;
-      margin: 2rem 0;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
     }
-    .contact-card h2 { font-size: 2.2rem; margin-bottom: 0.75rem; color: #fff; }
-    .contact-card p { max-width: 520px; margin: 0 auto 1.5rem; color: #fed7aa; }
-    .whatsapp-btn {
-      display: inline-block;
-      background: #25d366;
-      color: #fff;
-      text-decoration: none;
-      padding: 0.85rem 1.8rem;
+    .stat-box strong { display: block; color: var(--primary); font: 700 1.03rem Georgia, serif; margin-bottom: 5px; }
+    .stat-box span { display: block; color: var(--muted); font-size: .78rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      color: #634431;
+      background: #f5eee5;
+      border: 1px solid #e9ddce;
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 1rem;
+      font-size: .86rem;
+      font-weight: 600;
     }
-    footer { text-align: center; padding: 1.5rem 1rem 3rem; color: var(--muted); font-size: 0.9rem; }
-    @media (max-width: 768px) {
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      .hero h1 { font-size: 2.5rem; }
-      .grid-2 { grid-template-columns: 1fr; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+    .gallery-grid button {
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface-soft);
+      cursor: zoom-in;
+    }
+    .gallery-grid img { width: 100%; height: 250px; object-fit: cover; transition: transform .35s ease; }
+    .gallery-grid button:hover img { transform: scale(1.045); }
+
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+      margin: 26px 0 35px;
+      padding: 48px 25px;
+      text-align: center;
+      color: white;
+      border-radius: 28px;
+      background: linear-gradient(130deg, #75442f, #48271e);
+      box-shadow: 0 18px 40px rgba(70,39,30,.17);
+    }
+    .contact-card::before, .contact-card::after {
+      content: "✦";
+      position: absolute;
+      color: rgba(255,255,255,.13);
+      font-size: 100px;
+    }
+    .contact-card::before { top: -35px; left: 7%; }
+    .contact-card::after { right: 8%; bottom: -55px; }
+    .contact-card h2 { position: relative; z-index: 1; margin: 0 0 8px; font-size: 2.35rem; font-weight: 500; }
+    .contact-card p { position: relative; z-index: 1; max-width: 540px; margin: 0 auto 22px; color: #f0dfd0; }
+    .whatsapp-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 23px;
+      color: #fff;
+      background: #238b55;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .whatsapp-btn:hover { transform: translateY(-2px); background: #1d7548; }
+    footer { padding: 0 15px 35px; color: var(--muted); text-align: center; font-size: .85rem; }
+    footer strong { color: var(--primary-dark); }
+
+    /* Photo lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background: rgba(25,18,14,.9);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(900px, 92vw); max-height: 85vh; object-fit: contain; border-radius: 12px; }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 50%;
+      color: white;
+      background: rgba(255,255,255,.12);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 850px) {
+      .nav-wrap { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 12px 17px; }
+      .hero { grid-template-columns: 1fr .75fr; gap: 20px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      html { scroll-padding-top: 145px; }
+      .container { width: min(100% - 26px, 520px); }
+      .nav-wrap { padding: 11px 16px; }
+      .nav-links { gap: 8px 14px; }
+      .nav-links a { font-size: .8rem; }
+      .nav-links .nav-cta { padding: 7px 12px; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 30px 22px; margin-top: 20px; }
+      .hero-intro { margin: auto; font-size: 1.1rem; }
+      .hero-meta { font-size: .88rem; }
+      .profile-frame { width: 220px; height: 275px; }
+      .section-grid { grid-template-columns: 1fr; gap: 16px; }
+      .card { padding: 23px 19px; }
+      .section-title { font-size: 1.55rem; }
+      .detail-label, .detail-value { font-size: .84rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .gallery-grid img { height: 190px; }
+      .contact-card { padding: 38px 20px; }
+      .contact-card h2 { font-size: 2rem; }
+    }
+    @media (max-width: 380px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid img { height: 240px; }
+      .detail-item { gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
+
 <body>
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        <span class="brand-title">Ravi N</span>
-        <span class="brand-sub">A Journey Together</span>
-      </div>
-      <nav>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Ravi N home">
+        <span class="brand-name">Ravi N</span>
+        <span class="brand-tagline">A Journey Together</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#family">Family</a>
         <a href="#professional">Professional</a>
         <a href="#lifestyle">Lifestyle</a>
         <a href="#preferences">Preferences</a>
         <a href="#gallery">Gallery</a>
-        <a href="#contact" class="btn-connect">Let's Connect</a>
+        <a href="#contact" class="nav-cta">Let's Connect</a>
       </nav>
     </div>
   </header>
 
-  <div class="container">
+  <main class="container">
     <section class="hero" id="home">
-      <div>
-        <div class="namaste">NAMASTE &mdash;</div>
-       <h1>Ravi N <span style="font-size: 1.8rem; color: #7c2d12; font-weight: 500;">(Sharath)</span></h1>
-       <div class="hero-meta">KR Puram, Bengaluru &nbsp;|&nbsp; Hindu &bull;  Kshatriya</div>
-        <p class="hero-bio">"A grounded, family-oriented Software Engineer who values simplicity, nature, and meaningful connections."</p>
+      <div class="hero-content">
+        <div class="eyebrow">NAMASTE &mdash; A WARM WELCOME</div>
+        <h1>Ravi N <span>(Sharath)</span></h1>
+        <div class="hero-meta">KR Puram, Bengaluru &nbsp;|&nbsp; Hindu &bull; Kshatriya</div>
+        <p class="hero-intro">"A grounded, family-oriented Software Engineer who values simplicity, nature, and meaningful connections."</p>
+        <p class="hero-note">We are stories in the end, just make it a good one.</p>
       </div>
       <div class="hero-photo-wrap">
-        <img src="profile.jpg" alt="Ravi N - Upload profile.jpg" class="profile-pic" />
-        <p class="quote-small">We are stories in the end, just make it a good one.</p>
+        <div class="profile-frame">
+          <img src="profile.jpg" alt="Ravi N profile photograph" class="profile-pic" />
+        </div>
+        <p class="photo-caption">A little glimpse of my journey</p>
       </div>
     </section>
 
-    <div class="grid-2" id="about">
-      <div class="card">
-        <h2 class="section-title">Personal Details</h2>
+    <div class="section-grid">
+      <section class="card" id="about">
+        <div class="section-heading">
+          <span class="section-kicker">A LITTLE ABOUT ME</span>
+          <h2 class="section-title">Personal Details</h2>
+        </div>
         <div class="detail-list">
           <div class="detail-item"><span class="detail-label">Also Known As</span><span class="detail-value">Sharath</span></div>
           <div class="detail-item"><span class="detail-label">Date of Birth</span><span class="detail-value">16 December 1997</span></div>
+          <div class="detail-item"><span class="detail-label">Birth Time</span><span class="detail-value">8:00 PM</span></div>
           <div class="detail-item"><span class="detail-label">Religion</span><span class="detail-value">Hindu</span></div>
           <div class="detail-item"><span class="detail-label">Caste</span><span class="detail-value">Kshatriya</span></div>
           <div class="detail-item"><span class="detail-label">Education</span><span class="detail-value">Bachelor of Engineering (BE)</span></div>
           <div class="detail-item"><span class="detail-label">Native / Area</span><span class="detail-value">KR Puram, Bengaluru</span></div>
           <div class="detail-item"><span class="detail-label">Current Location</span><span class="detail-value">Bengaluru, Karnataka</span></div>
         </div>
-      </div>
+      </section>
 
-      <div class="card" id="family">
-        <h2 class="section-title">Family Details</h2>
+      <section class="card" id="family">
+        <div class="section-heading">
+          <span class="section-kicker">MY ROOTS</span>
+          <h2 class="section-title">Family Details</h2>
+        </div>
         <div class="detail-list">
           <div class="detail-item"><span class="detail-label">Father</span><span class="detail-value">Narayanaswamy</span></div>
           <div class="detail-item"><span class="detail-label">Mother</span><span class="detail-value">Kasthuri</span></div>
@@ -209,12 +394,15 @@
           <div class="detail-item"><span class="detail-label">Elder Sister 2</span><span class="detail-value">Komala <span class="detail-sub">Yet to Marry</span></span></div>
           <div class="detail-item"><span class="detail-label">Family Values</span><span class="detail-value">Respect, Simplicity &amp; Togetherness</span></div>
         </div>
-      </div>
+      </section>
     </div>
 
-    <section class="card" id="professional" style="margin-bottom: 2rem;">
-      <h2 class="section-title">Professional Journey</h2>
-      <p style="color: var(--muted);">Working as a Software Engineer in Bengaluru, passionate about technology, continuous learning, and building reliable solutions.</p>
+    <section class="card wide-card" id="professional">
+      <div class="section-heading">
+        <span class="section-kicker">CAREER &amp; EDUCATION</span>
+        <h2 class="section-title">Professional Journey</h2>
+      </div>
+      <p class="section-description">Working as a Software Engineer in Bengaluru, passionate about technology, continuous learning, and building reliable solutions.</p>
       <div class="stats-grid">
         <div class="stat-box"><strong>Software Engineer</strong><span>Current Role</span></div>
         <div class="stat-box"><strong>4+ Years</strong><span>Industry Experience</span></div>
@@ -223,51 +411,95 @@
       </div>
     </section>
 
-    <div class="grid-2">
-      <div class="card" id="lifestyle">
-        <h2 class="section-title">Lifestyle &amp; Interests</h2>
-        <p style="color: var(--muted);">Things that bring joy and balance outside of work:</p>
+    <div class="section-grid">
+      <section class="card" id="lifestyle">
+        <div class="section-heading">
+          <span class="section-kicker">BEYOND WORK</span>
+          <h2 class="section-title">Lifestyle &amp; Interests</h2>
+        </div>
+        <p class="section-description">Things that bring joy and balance outside of work:</p>
         <div class="tags">
           <span class="tag">Travel &amp; Exploring</span>
           <span class="tag">Farming &amp; Nature</span>
           <span class="tag">Animal Lover</span>
           <span class="tag">Family Time</span>
         </div>
-      </div>
+      </section>
 
-      <div class="card" id="preferences">
-        <h2 class="section-title">Partner Preferences</h2>
-        <p style="color: var(--muted); margin-bottom: 1rem;">Looking for a life partner with good understanding, kindness, and mutual respect to build a happy and supportive future together.</p>
+      <section class="card" id="preferences">
+        <div class="section-heading">
+          <span class="section-kicker">LOOKING AHEAD</span>
+          <h2 class="section-title">Partner Preferences</h2>
+        </div>
+        <p class="section-description">Looking for a life partner with good understanding, kindness, and mutual respect to build a happy and supportive future together.</p>
         <div class="tags">
           <span class="tag">Good Understanding</span>
           <span class="tag">Kind &amp; Caring</span>
           <span class="tag">Family Oriented</span>
         </div>
-      </div>
+      </section>
     </div>
 
-    <section class="card" id="gallery">
-      <h2 class="section-title">Photo Gallery</h2>
-      <p style="color: var(--muted);">A few glimpses from my journey...</p>
+    <section class="card wide-card" id="gallery">
+      <div class="section-heading">
+        <span class="section-kicker">MOMENTS &amp; MEMORIES</span>
+        <h2 class="section-title">Photo Gallery</h2>
+      </div>
+      <p class="section-description">A few glimpses from my journey. Select a photo to view it larger.</p>
       <div class="gallery-grid">
-        <img src="photo-1.jpg" alt="Upload photo-1.jpg" />
-        <img src="photo-2.jpg" alt="Upload photo-2.jpg" />
-        <img src="photo-3.jpg" alt="Upload photo-3.jpg" />
+        <button type="button" class="gallery-photo" aria-label="View gallery photo 1"><img src="photo-1.jpg" alt="Ravi N gallery photograph 1" /></button>
+        <button type="button" class="gallery-photo" aria-label="View gallery photo 2"><img src="photo-2.jpg" alt="Ravi N gallery photograph 2" /></button>
+        <button type="button" class="gallery-photo" aria-label="View gallery photo 3"><img src="photo-3.jpg" alt="Ravi N gallery photograph 3" /></button>
       </div>
     </section>
 
     <section class="contact-card" id="contact">
       <h2>Let's Connect</h2>
       <p>If you feel our families and values align well, I would be glad to connect and take things forward.</p>
-      <a href="https://wa.me/918553875978?text=Hi%20Ravi,%20I%20saw%20your%20biodata%20profile%20and%20would%20like%20to%20connect." target="_blank" class="whatsapp-btn">
-        Chat on WhatsApp
+      <a href="https://wa.me/918553875978?text=Hi%20Ravi,%20I%20saw%20your%20biodata%20profile%20and%20would%20like%20to%20connect."
+         target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+        <span aria-hidden="true">☏</span> Chat on WhatsApp
       </a>
     </section>
-  </div>
+  </main>
 
   <footer>
     <p><strong>Ravi N</strong> &bull; A Journey Together</p>
-    <p style="margin-top: 0.4rem;">Made with love for a beautiful journey ahead.</p>
+    <p>Made with love for a beautiful journey ahead.</p>
   </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded gallery photo">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+    <img src="" alt="Expanded gallery photograph" id="lightboxImage" />
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const closeButton = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".gallery-photo").forEach((button) => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add("open");
+        closeButton.focus();
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImage.src = "";
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+    });
+  </script>
 </body>
 </html>
